@@ -128,6 +128,9 @@ h2 { font-size: 16px; margin: 0; }
   margin-top: 16px; padding: 12px 14px; border-radius: 8px; background: var(--hitter-wash); color: var(--ink);
 }
 .reco b { font-weight: 600; }
+.score-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 4px; font-weight: 600; color: var(--ink); }
+.score-label .pill { font-weight: 600; }
+.score-text { margin: 0 0 14px; color: var(--ink-2); }
 
 /* charts */
 .chart { width: 100%; position: relative; }
@@ -283,6 +286,34 @@ footer { color: var(--muted); font-size: 12px; margin-top: 24px; }
       <h2>Recent inductees the models never saw</h2>
       <p class="card-sub">Retired after 2010 and since inducted, with their model score</p>
       <div class="chips" id="validation"></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px" aria-labelledby="scores-heading">
+    <h2 id="scores-heading">How to read the scores</h2>
+    <p class="card-sub">Every player gets two scores from 0% to 100%. Both answer one question: how much does this career look like a Hall of Famer's?</p>
+    <div class="grid two" style="margin-bottom:0">
+      <div>
+        <p class="score-label"><span class="pill strong">Model score</span> Logistic regression, the main model</p>
+        <p class="score-text">A <b>point system</b>. Each stat earns points (RBI, All-Star selections and wins earn the most), and the points add up to the score.</p>
+        <p class="score-label"><span class="pill">Boosting score</span> Gradient boosting, the comparison model</p>
+        <p class="score-text"><b>Hundreds of yes/no questions</b>, like "More than 1,200 RBI? More than 5 All-Star selections?" Each small set of questions casts a vote, and the votes combine into the score.</p>
+        <div class="reco" style="margin-top:14px"><b>A score, not exact odds.</b> The models treat missing a Hall of Famer as worse than a false alarm, which pushes scores upward. In testing, about 56% of players scoring 80% or higher were actually inducted. Read scores as a ranking: higher means more Hall-worthy.</div>
+      </div>
+      <div>
+        <p class="score-label" style="margin-bottom:8px">Why the two scores sometimes disagree</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Player</th><th class="n">Model</th><th class="n">Boosting</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td class="name">Lou Whitaker</td><td class="n">90%</td><td class="n muted">19%</td><td>Solid at everything, but never cleared the big RBI threshold. Not inducted, so boosting was right.</td></tr>
+              <tr><td class="name">Shohei Ohtani</td><td class="n">96%</td><td class="n muted">6%</td><td>The point system credits his 4 MVPs; boosting focuses on his still-low RBI total.</td></tr>
+              <tr><td class="name">Jacob deGrom</td><td class="n">19%</td><td class="n muted">79%</td><td>Only 96 wins costs points, but boosting values his strikeouts and low WHIP.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="card-sub" style="margin:12px 0 0">When both scores are high (Pujols, Kershaw, Trout), confidence is highest. When they disagree, the player's case is unusual and worth a closer look.</p>
+      </div>
     </div>
   </section>
 
